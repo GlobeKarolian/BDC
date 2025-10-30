@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Boston.com — 1995 Retro (GitHub Pages)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="bg">
+  <div class="topbanner">
+    <div class="logo">The Boston Globe's <span class="bdc">boston.com</span></div>
+  </div>
+  <div class="dateline">RETRO VIEW &middot; GitHub Pages edition</div>
+  <div class="container">
+    <div class="box">
+      <h1 class="page-title">Render a Boston.com story in 1995 style</h1>
+      <p>Because this site runs on <strong>GitHub Pages</strong> (static only), we pre-generate each page using a GitHub Action. Paste a URL and click <em>Create Retro Page</em> — a GitHub Issue will open to kick off the build. When the build finishes, you’ll get a shareable link.</p>
+      <form id="form">
+        <input id="url" type="url" placeholder="https://www.boston.com/..." required class="urlinput">
+        <button type="submit" class="gifbtn">Create Retro Page</button>
+      </form>
+      <p class="small">Already rendered? Your page will be at <code>/stories/&lt;slug-of-title&gt;.html</code>. You can also browse the <a href="stories/">stories index</a>.</p>
+      <div id="hint" class="small"></div>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById('form');
+    const urlInput = document.getElementById('url');
+    const hint = document.getElementById('hint');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = urlInput.value.trim();
+      if (!u) return;
+      const issueTitle = encodeURIComponent('Render: ' + u);
+      const body = encodeURIComponent('URL: ' + u + '\n\nPlease render this Boston.com URL in retro mode.');
+      const newIssueUrl = `${window.location.origin.replace('https://','https://')}/${location.pathname.split('/')[1] ? '' : ''}`;
+      // Generic new-issue link (user must be logged into GitHub): we construct without org since this will live in your repo.
+      // We can't know the repo slug at runtime, so we ask the user to click the helper link we write below.
+      hint.innerHTML = '1) Click the button below to open a pre-filled GitHub Issue in <em>this</em> repo.\
+      <br>2) Submit it to start the build.\
+      <br><br><a id="issueLink" class="gifbtn" target="_blank" rel="noopener">Open pre-filled Issue</a>';
+      // We need the canonical repo URL; attempt to infer it from the page URL pattern https://<user>.github.io/<repo>/
+      const parts = location.pathname.split('/').filter(Boolean);
+      if (location.host.endsWith('github.io') && parts.length) {
+        const repo = parts[0];
+        const owner = location.host.replace('.github.io','');
+        const issueUrl = `https://github.com/${owner}/${repo}/issues/new?title=${issueTitle}&body=${body}&labels=render`;
+        document.getElementById('issueLink').href = issueUrl;
+      } else {
+        hint.innerHTML += '<br><br><em>Could not infer repo URL. Open your repo’s “New issue” page and paste the URL manually.</em>';
+      }
+    });
+  </script>
+</body>
+</html>

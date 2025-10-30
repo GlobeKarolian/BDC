@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Retro Stories — Boston.com (1995)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="bg">
+  <div class="topbanner">
+    <div class="logo">The Boston Globe's <span class="bdc">boston.com</span></div>
+  </div>
+  <div class="dateline">Rendered stories index</div>
+  <div class="container">
+    <div class="box">
+      <h1 class="page-title">Stories</h1>
+      <ul id="list"></ul>
+      <p class="small">This index is rebuilt by the GitHub Action.</p>
+    </div>
+  </div>
+  <script>
+    // The action writes stories/manifest.json
+    fetch('manifest.json').then(r => r.json()).then(items => {
+      const ul = document.getElementById('list');
+      items.forEach(it => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = it.path;
+        a.textContent = it.title;
+        li.appendChild(a);
+        ul.appendChild(li);
+      })
+    }).catch(() => {
+      document.getElementById('list').innerHTML = '<li class="small">No manifest yet.</li>';
+    });
+  </script>
+</body>
+</html>

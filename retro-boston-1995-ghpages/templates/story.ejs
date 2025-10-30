@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %> — Boston.com (1995 Retro)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="bg">
+  <div class="topbanner">
+    <div class="logo">The Boston Globe's <span class="bdc">boston.com</span></div>
+  </div>
+  <div class="dateline">RETRO VIEW</div>
+  <div class="container">
+    <div class="box">
+      <div class="kicker small">Boston.com (rendered on GitHub Pages)</div>
+      <h1 class="page-title"><%= title %></h1>
+      <% if (dek) { %><p class="small"><strong><%= dek %></strong></p><% } %>
+      <p class="small"><% if (author) { %>By <%= author %><% } %><% if (pub) { %> | <%= pub %><% } %></p>
+      <% if (hero) { %><p><img src="<%= hero %>" alt="" style="max-width:100%;height:auto;"></p><% } %>
+      <div class="body">
+        <%- body %>
+      </div>
+      <p class="small">Source: <a href="<%= sourceUrl %>" target="_blank" rel="noopener"><%= sourceUrl %></a></p>
+    </div>
+  </div>
+</body>
+</html>
